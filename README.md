@@ -53,6 +53,27 @@ import { drizzle } from "drizzle-orm/mysql2";
 
 export const db = drizzle(process.env.DATABASE_URL);
 ```
+### This documentation was based on an older setup. If you directly use:
+
+```ts
+import { drizzle } from "drizzle-orm/mysql2";
+export const db = drizzle(process.env.DATABASE_URL);
+```
+**You’ll get an error like:**
+TypeError: Cannot read properties of undefined (reading 'promise')
+
+### Correct Fix: 
+**Use mysql2/promise to create a pool and pass it to Drizzle.**
+
+```ts
+import mysql from "mysql2/promise";
+import { drizzle } from "drizzle-orm/mysql2";
+const pool = mysql.createPool({
+  uri: process.env.DATABASE_URL,
+});
+export const db = drizzle(pool);
+```
+
 
 ### 3. Drizzle config
 
